@@ -1,0 +1,61 @@
+# Rice Mill Management System - ERD Data Model
+
+## Tables and Columns
+
+1. **RICEMILL**
+   - mill_id (INTEGER PRIMARY KEY AUTOINCREMENT)
+   - name (TEXT)
+   - location (TEXT)
+   - contact_no (TEXT)
+
+2. **FARMER**
+   - farmer_id (INTEGER PRIMARY KEY AUTOINCREMENT)
+   - name (TEXT)
+   - contact_no (TEXT)
+   - address (TEXT)
+
+3. **PADDY**
+   - paddy_id (INTEGER PRIMARY KEY AUTOINCREMENT)
+   - farmer_id (INTEGER FOREIGN KEY -> FARMER.farmer_id)
+   - mill_id (INTEGER FOREIGN KEY -> RICEMILL.mill_id)
+   - date_received (DATE)
+   - quantity (REAL)
+
+4. **MILLING**
+   - milling_id (INTEGER PRIMARY KEY AUTOINCREMENT)
+   - paddy_id (INTEGER FOREIGN KEY -> PADDY.paddy_id)
+   - date_milled (DATE)
+   - input_quantity (REAL)
+   - output_quantity (REAL)
+
+5. **RICE**
+   - rice_id (INTEGER PRIMARY KEY AUTOINCREMENT)
+   - milling_id (INTEGER FOREIGN KEY -> MILLING.milling_id)
+   - type (TEXT)
+   - quantity (REAL)
+   - price_per_kg (REAL)
+
+6. **CUSTOMER**
+   - customer_id (INTEGER PRIMARY KEY AUTOINCREMENT)
+   - name (TEXT)
+   - contact_no (TEXT)
+
+7. **SALES**
+   - sale_id (INTEGER PRIMARY KEY AUTOINCREMENT)
+   - customer_id (INTEGER FOREIGN KEY -> CUSTOMER.customer_id)
+   - date (DATE)
+   - total_amount (REAL)
+
+8. **SALESDETAILS**
+   - detail_id (INTEGER PRIMARY KEY AUTOINCREMENT)
+   - sale_id (INTEGER FOREIGN KEY -> SALES.sale_id)
+   - rice_id (INTEGER FOREIGN KEY -> RICE.rice_id)
+   - quantity (REAL)
+   - subtotal (REAL)
+
+9. **INVENTORY**
+   - inventory_id (INTEGER PRIMARY KEY AUTOINCREMENT)
+   - rice_id (INTEGER FOREIGN KEY -> RICE.rice_id)
+   - stock_in (REAL)
+   - stock_out (REAL)
+   - current_stock (REAL)
